@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UV Branded Clothes — men's and women's fashion.">
+<title>UV Branded Clothes</title>
+<style>
+:root{--gold:#d4af37;--ink:#101010;--muted:#aaa;--panel:#191919}
+*{box-sizing:border-box}body{margin:0;background:#0d0d0d;color:#f7f3e8;font-family:Arial,Helvetica,sans-serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;position:sticky;top:0;background:#101010;z-index:2}
+.logo{font-weight:800;letter-spacing:2px;color:var(--gold);font-size:19px}.cart{border:1px solid var(--gold);color:var(--gold);padding:9px 13px;border-radius:20px;background:transparent}
+.hero{padding:65px 6%;background:linear-gradient(110deg,#111 40%,#292216);text-align:center}
+.hero h1{font-size:clamp(32px,7vw,58px);margin:0 0 12px;color:var(--gold);letter-spacing:2px}.hero p{color:#ddd;line-height:1.6}.tag{color:var(--gold);letter-spacing:3px;font-size:12px}
+main{padding:35px 6%;max-width:1200px;margin:auto}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:22px}
+select,input,textarea{background:#202020;border:1px solid #444;color:#fff;padding:12px;border-radius:8px;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #333;border-radius:14px;overflow:hidden}
+.photo{height:220px;background:#292929;display:flex;align-items:center;justify-content:center;color:#888;text-align:center;padding:12px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.details{padding:15px}.details h3{margin:0 0 7px}.price{color:var(--gold);font-weight:bold;margin:8px 0 13px}
+button{cursor:pointer}.add,.primary{background:var(--gold);border:0;color:#111;font-weight:bold;padding:11px 15px;border-radius:8px}
+.secondary{background:transparent;border:1px solid #777;color:#eee;padding:10px 13px;border-radius:8px}
+section.panel{margin-top:35px;background:#171717;border:1px solid #333;border-radius:14px;padding:20px}
+label{display:block;margin:12px 0 6px;color:#ddd}form button{margin-top:14px}
+.note{color:#bbb;font-size:13px;line-height:1.5}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid #333;margin-top:40px}
+#cartItems{line-height:1.8}.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="logo">UV BRANDED CLOTHES</div><button class="cart" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">Cart (<span id="count">0</span>)</button></header>
+<div class="hero"><div class="tag">MEN'S • WOMEN'S • EVERYDAY FASHION</div><h1>UV BRANDED CLOTHES</h1><p>Style that defines you.<br>Discover your next favourite look.</p></div>
+<main>
+<div class="toolbar"><h2>Shop Collection</h2><select id="category" onchange="render()"><option value="All">All collections</option><option>Men</option><option>Women</option></select></div>
+<div class="grid" id="products"></div>
+<section class="panel" id="cart"><h2>Your Cart</h2><div id="cartItems">Your cart is empty.</div><p class="price" id="total"></p></section>
+<section class="panel"><h2>Customer Details</h2><p class="note">This is a preview storefront. Orders and online payments are not active until a secure hosting service, order database and approved payment gateway are connected.</p>
+<form onsubmit="submitOrder(event)">
+<div class="row"><div><label for="customer">Full name</label><input id="customer" required placeholder="Your name"></div><div><label for="phone">Mobile number</label><input id="phone" type="tel" required placeholder="Mobile number"></div></div>
+<label for="address">Delivery address</label><textarea id="address" required rows="3" placeholder="House, street, city, PIN code"></textarea>
+<button class="primary" type="submit">Review order</button>
+</form><p class="note" id="orderMessage"></p></section>
+</main>
+<footer>© <span id="year"></span> UV Branded Clothes · Black & Gold Collection</footer>
+<script>
+const products=[
+ {name:"Classic Men's T-Shirt",category:"Men",price:499},
+ {name:"Men's Casual Shirt",category:"Men",price:799},
+ {name:"Women's Everyday Top",category:"Women",price:599},
+ {name:"Women's Casual Dress",category:"Women",price:999}
+];
+let cart=[];
+function render(){
+ const cat=document.getElementById('category').value;
+ const shown=products.filter(p=>cat==='All'||p.category===cat);
+ document.getElementById('products').innerHTML=shown.map(p=>`<article class="card"><div class="photo">Add your product photo<br>when the live store is set up</div><div class="details"><h3>${p.name}</h3><div class="note">${p.category}</div><div class="price">₹${p.price}</div><button class="add" onclick="add('${p.name}')">Add to cart</button></div></article>`).join('');
+}
+function add(name){let p=products.find(x=>x.name===name);cart.push(p);updateCart()}
+function updateCart(){
+ document.getElementById('count').textContent=cart.length;
+ document.getElementById('cartItems').innerHTML=cart.length?cart.map((p,i)=>`${i+1}. ${p.name} — ₹${p.price} <button class="secondary" onclick="removeItem(${i})">Remove</button>`).join('<br>'):'Your cart is empty.';
+ document.getElementById('total').textContent=cart.length?'Total: ₹'+cart.reduce((s,p)=>s+p.price,0):'';
+}
+function removeItem(i){cart.splice(i,1);updateCart()}
+function submitOrder(e){e.preventDefault();if(!cart.length){document.getElementById('orderMessage').textContent='Please add a product to your cart first.';return}
+ document.getElementById('orderMessage').textContent='Preview only: your details have not been sent or saved. A live order system and verified online payment must be connected before customers can place real orders.'}
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script>
+</body></html>
